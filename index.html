@@ -490,7 +490,7 @@ async function lipaNaPi(){
       },
       onReadyForServerCompletion: async function(paymentId, txid){
         if(status) status.textContent = "Inathibitisha malipo...";
-        await fetch('/api/complete', {
+        await fetch('/api/api/complete', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ paymentId, txid })
