@@ -456,7 +456,7 @@ const DAILY_BANK = {
 {q:'Kazi kubwa ya Construction Manager ni nini?',opts:['Kusimamia ujenzi - muda, gharama, ubora','Kubuni','Kupanga bei tu','Kupiga picha'],a:0,ex:'CM anahakikisha mradi unakamilika kwa wakati na bajeti.'}
 ]
 };
-// ===== MTAALAM PI PAYMENT =====
+// ===== MTAALAM PI PAYMENT - FIXED =====
 const PI_PRICES = { daily: 0.5, weekly: 2, monthly: 5, yearly: 30 };
 function getPiAmount(){ return PI_PRICES[selectedPackageId] || 2; }
 function updatePiText(){
@@ -480,8 +480,21 @@ async function lipaNaPi(){
       memo: "MTAALAM PREMIUM - " + selectedPlan,
       metadata: { plan: selectedPackageId, package: selectedPlan, email: currentUser ? currentUser.email : "" }
     }, {
-      onReadyForServerApproval: function(paymentId){ console.log("Approve:", paymentId); if(status) status.textContent = "Inasubiri idhini..."; },
-      onReadyForServerCompletion: function(paymentId, txid){
+      onReadyForServerApproval: async function(paymentId){
+        if(status) status.textContent = "Inasubiri idhini kutoka server...";
+        await fetch('/api/approve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ paymentId })
+        });
+      },
+      onReadyForServerCompletion: async function(paymentId, txid){
+        if(status) status.textContent = "Inathibitisha malipo...";
+        await fetch('/api/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ paymentId, txid })
+        });
         if(status) status.textContent = "✅ Imelipwa! Tx: " + txid;
         alert("Hongera " + username + "! PREMIUM imefunguka. Tx: " + txid);
         if(currentUser){
