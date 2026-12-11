@@ -6,219 +6,339 @@
 <title>MTAALAM - AQRB Exam Prep</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="/icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#0f172a;color:white;min-height:100vh;padding:0 16px 16px}
 .top{position:sticky;top:0;background:#0f172a;padding:16px 0 12px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{font-weight:900;font-size:24px;letter-spacing:1px}
-.logo span{color:#f59e0b}
+.logo{font-weight:900;font-size:24px;letter-spacing:1px}.logo span{color:#f59e0b}
 .badge{background:#f59e0b;color:#111;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .card{background:white;color:#111;border-radius:20px;padding:18px;margin-top:12px}
-.card h1{font-size:28px;line-height:1.15}
-.card p{color:#64748b;margin-top:8px;font-size:14px;line-height:1.5}
+.card h1{font-size:28px;line-height:1.15}.card p{color:#64748b;margin-top:8px;font-size:14px;line-height:1.5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .prof{border:2px solid #e2e8f0;border-radius:16px;padding:14px;text-align:center;cursor:pointer;background:#f8fafc}
 .prof.active{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 2px #f59e0b}
-.prof b{display:block;font-size:14px;line-height:1.2}
-.prof small{color:#64748b}
 .row{display:flex;gap:10px;margin-top:14px}
-.btn{flex:1;border-radius:14px;padding:14px;border:0;font-weight:800;cursor:pointer;font-size:14px;line-height:1.3}
-.btn-gold{background:#f59e0b;color:#111}
-.btn-dark{background:#0f172a;color:white}
+.btn{flex:1;border-radius:14px;padding:14px;border:0;font-weight:800;cursor:pointer;font-size:14px}
+.btn-gold{background:#f59e0b;color:#111}.btn-dark{background:#0f172a;color:white}
 .btn-white{background:white;border:2px solid #e2e8f0;color:#111}
 .btn-pi{background:#f59e0b;color:#111;width:100%;margin-top:10px;font-size:16px}
 .hidden{display:none!important}
 .q-top{display:flex;justify-content:space-between;font-size:13px;color:#64748b;font-weight:700}
 .q{font-size:19px;line-height:1.4;margin:14px 0;font-weight:800;color:#111}
-.opt{border:2px solid #e2e8f0;border-radius:14px;padding:13px;margin-top:10px;cursor:pointer;font-size:15px;background:#f8fafc;color:#111}
-.opt.correct{border-color:#16a34a;background:#dcfce7}
-.opt.wrong{border-color:#dc2626;background:#fee2e2}
-.explain{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:14px;line-height:1.5;color:#111}
+.opt{border:2px solid #e2e8f0;border-radius:14px;padding:13px;margin-top:10px;cursor:pointer;background:#f8fafc;color:#111}
+.opt.correct{border-color:#16a34a;background:#dcfce7}.opt.wrong{border-color:#dc2626;background:#fee2e2}
+.explain{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:14px;color:#111}
 input,select{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px;margin-top:8px;font-size:15px}
 .progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:10px}
-.progress i{display:block;height:100%;background:#f59e0b;width:10%;transition:width .3s}
+.progress i{display:block;height:100%;background:#f59e0b;transition:width .3s}
 .score{font-size:42px;font-weight:900;text-align:center;margin:16px 0;color:#111}
-.center{text-align:center}
-.small{font-size:13px;color:#64748b}
+.center{text-align:center}.small{font-size:13px;color:#64748b}
 .auth-box{background:#1e293b;border-radius:16px;padding:14px;margin-top:12px}
-.auth-box b{color:white}
 .auth-box p{color:#94a3b8}
 .pay-opt{border:2px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:10px;cursor:pointer;background:#f8fafc;display:flex;justify-content:space-between;align-items:center}
 .pay-opt.active{border-color:#f59e0b;background:#fffbeb}
 .law-card{background:white;color:#111;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;border:2px solid #e2e8f0}
 .premium-card{background:linear-gradient(135deg,#f97316,#dc2626);color:white;border-radius:20px;padding:16px;cursor:pointer;flex:1}
-.premium-card p{color:#ffe4e6}
 .free-card{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#111;border-radius:20px;padding:16px;cursor:pointer;border:2px solid #16a34a;flex:1}
-.free-card p{color:#166534}
 .plan-row{display:flex;gap:10px;margin-top:12px}
-.sms-btn{display:block;text-align:center;background:#0f172a;color:white;font-weight:800;padding:14px;border-radius:14px;margin-top:10px;text-decoration:none}
 .streak-bar{background:#1e293b;border:2px solid #f59e0b;border-radius:20px;padding:16px;margin-top:12px}
-.streak-bar .s-row{display:flex;justify-content:space-between;align-items:center}
 .daily-card{background:#f59e0b;color:#111;border-radius:20px;padding:16px;margin-top:12px}
-.daily-card p{color:#111}
 .leader-card{background:#1e293b;border-radius:20px;padding:16px;margin-top:12px}
-.leader-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;margin-top:6px;background:#0f172a;font-size:14px}
+.leader-row{display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;margin-top:6px;background:#0f172a;font-size:14px}
 .leader-row.me{background:#f59e0b;color:#111;font-weight:800}
 .syllabus-section{background:#0f172a;color:white;border-radius:14px;padding:14px;margin-top:12px}
 .syllabus-section b{color:#f59e0b}
 .syllabus-item{background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:8px;color:#111}
-.syllabus-item b{color:#111}
 .log-sec{background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px;color:#111}
 .syllabus-lockbox{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:10px;text-align:center}
-.lock-btn{background:#f59e0b;color:#111;font-weight:800;border:0;padding:12px;border-radius:12px;width:100%;margin-top:8px;cursor:pointer;font-size:14px}
+.lock-btn{background:#f59e0b;color:#111;font-weight:800;border:0;padding:12px;border-radius:12px;width:100%;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top"><div class="logo">MTA<span>ALAM</span></div><div class="badge">AQRB EXAM PREP</div></div>
 
 <div id="authCard" class="auth-box">
-<b>👤 Ingia / Jisajili</b>
+<b>Ingia na Pi</b>
 <p>Ingia ili Log Book yako ihifadhiwe kwako peke yako.</p>
-<button class="btn btn-pi" onclick="loginWithPi()">🟡 Ingia na Pi</button>
+<button class="btn btn-pi" onclick="loginWithPi()">Ingia na Pi</button>
 <p id="piUser" class="small center" style="color:#fbbf24;margin-top:8px"></p>
-<div id="emailLoginBox">
-<p class="small center" style="margin-top:10px">au tumia Email</p>
-<input id="authEmail" type="email" placeholder="Email yako" style="background:white">
-<input id="authPass" type="password" placeholder="Password - angalau herufi 6">
-<div class="row"><button class="btn btn-gold" onclick="doLogin()">Ingia</button><button class="btn btn-white" onclick="doSignup()">Jisajili Mpya</button></div>
-<p id="authMsg" class="small center" style="color:#fbbf24;margin-top:8px"></p>
-</div>
 </div>
 
 <div id="userBar" class="auth-box hidden">
-<b id="userEmail">👤 </b>
-<p id="subStatus">Umeingia. Log Book hapa ni yako peke yako.</p>
+<b id="userEmail"></b>
+<p id="subStatus">Umeingia na Pi. Sasa unaweza kulipa na Pi.</p>
 <button class="btn btn-white" style="width:100%;margin-top:8px" onclick="doLogout()">Toka (Logout)</button>
 </div>
 
-<div id="streakBar" class="streak-bar"><div class="s-row"><div><div style="font-size:12px;color:#f59e0b;font-weight:800" id="streakCourseLabel">QUANTITY SURVEYOR • STREAK</div><div style="font-size:26px;font-weight:900">🔥 Siku <span id="streakNum">0</span></div><div style="font-size:12px;color:#94a3b8">Maswali: <b id="streakAnswered" style="color:white">0</b> • 🧊 Freeze: <b id="freezeCount" style="color:#7dd3fc">0</b></div></div><div style="text-align:right"><div style="font-weight:800;color:#f59e0b">🏆 #<span id="streakRank">--</span> <span id="streakRankCourse">QS</span></div><div style="font-size:12px;color:#94a3b8">Tanzania</div></div></div><div class="progress" style="background:#334155"><i id="streakBarFill" style="width:10%"></i></div><p style="font-size:11px;color:#94a3b8;margin-top:6px" id="streakMsg">Anza leo!</p><p id="freezeMsg" style="font-size:11px;color:#7dd3fc;margin-top:4px"></p></div>
+<div class="streak-bar"><div style="display:flex;justify-content:space-between">
+<div><div style="font-size:12px;color:#f59e0b;font-weight:800" id="streakCourseLabel">QUANTITY SURVEYOR</div>
+<div style="font-size:26px;font-weight:900">Siku <span id="streakNum">0</span></div></div>
+<div style="text-align:right"><div style="font-weight:800;color:#f59e0b">Top <span id="streakRankCourse">QS</span></div>
+<div style="font-size:12px;color:#94a3b8">Tanzania</div></div></div></div>
 
-<div id="dailyCard" class="daily-card"><p style="font-size:12px;font-weight:800">SWALI LA LEO • <span id="dailyCourseLabel">QUANTITY SURVEYOR</span></p><p style="font-weight:900;font-size:18px;margin-top:4px">Leo unaweza kuwa kwenye 32% bora wa <span id="dailyCourseLabel2">QS</span>?</p><p style="font-size:13px;margin-top:4px">Wenzako <span id="dailyPeers">14</span> wameshajibu • BURE</p><button id="dailyBtn" class="btn btn-dark" style="width:100%;margin-top:12px" onclick="openDailyQuestion()">JIBU SWALI LA LEO →</button><p id="dailyStatus" style="text-align:center;font-size:12px;font-weight:700;margin-top:8px">🔥 Ukijibu sasa, streak inaokolewa</p></div>
+<div class="daily-card"><p style="font-size:12px;font-weight:800">SWALI LA LEO</p>
+<p style="font-weight:900;font-size:18px;margin-top:4px">Jibu swali la leo, bure</p>
+<button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="openDailyQuestion()">JIBU SWALI LA LEO</button></div>
 
-<div id="leaderCard" class="leader-card"><div style="display:flex;justify-content:space-between"><b>🏆 Top 5 - <span id="leaderCourse">QS</span></b><span style="font-size:12px;color:#94a3b8">Live</span></div><div id="leaderList"></div></div>
+<div class="leader-card"><b>Top 5 - <span id="leaderCourse">QS</span></b><div id="leaderList"></div></div>
 
 <div id="landing">
-<div class="card">
-<h1>Karibu Mtaalam.<br>Prepare for AQRB Exam.</h1>
+<div class="card"><h1>Karibu Mtaalam.<br>Prepare for AQRB Exam.</h1>
 <p>Chagua taaluma yako. Jifunze Sheria na Syllabus. Jaza Log Book yako.</p>
 <div class="grid">
-<div class="prof" data-p="Architect"><b>🏛️ Architect</b><br><small>AR</small></div>
-<div class="prof" data-p="Architectural Technologist"><b>📐 Technologist</b><br><small>AT</small></div>
-<div class="prof" data-p="Interior Designer"><b>🛋️ Interior</b><br><small>ID</small></div>
-<div class="prof" data-p="Landscape Architect"><b>🌳 Landscape</b><br><small>LA</small></div>
-<div class="prof active" data-p="Quantity Surveyor"><b>📏 Quantity Surveyor</b><br><small>QS</small></div>
-<div class="prof" data-p="Construction Manager"><b>🏗️ Construction Mgr</b><br><small>CM</small></div>
+<div class="prof" data-p="Architect"><b>Architect</b><br><small>AR</small></div>
+<div class="prof" data-p="Architectural Technologist"><b>Technologist</b><br><small>AT</small></div>
+<div class="prof" data-p="Interior Designer"><b>Interior</b><br><small>ID</small></div>
+<div class="prof" data-p="Landscape Architect"><b>Landscape</b><br><small>LA</small></div>
+<div class="prof active" data-p="Quantity Surveyor"><b>Quantity Surveyor</b><br><small>QS</small></div>
+<div class="prof" data-p="Construction Manager"><b>Construction Mgr</b><br><small>CM</small></div>
 </div>
 <div class="row">
-<button class="btn btn-gold" onclick="showLaws()">⚖️ Sheria<br><small>Sheria 13 za AQRB</small></button>
-<button class="btn btn-dark" onclick="showSyllabus()">📚 Syllabus Yangu<br><small>Syllabus rasmi ya AQRB</small></button>
+<button class="btn btn-gold" onclick="showLaws()">Sheria<br><small>Sheria 13 za AQRB</small></button>
+<button class="btn btn-dark" onclick="showSyllabus()">Syllabus Yangu<br><small>Syllabus rasmi ya AQRB</small></button>
 </div>
-<p class="small center" style="margin-top:10px">Umechagua: <b id="chosen">Quantity Surveyor</b></p>
-</div>
+<p class="small center" style="margin-top:10px">Umechagua: <b id="chosen">Quantity Surveyor</b></p></div>
 
 <div class="plan-row">
-<div class="free-card" onclick="startFreeQuiz()"><b>🎁 FREE PLAN</b><p id="freeText" style="margin-top:8px;font-size:13px">QS - Maswali 5 Moto</p><div style="background:#16a34a;color:white;font-weight:800;text-align:center;padding:11px;border-radius:12px;margin-top:10px">Anza Maswali 5 BURE →</div></div>
-<div class="premium-card" onclick="startQuiz('aqrb')"><b>📜 PREMIUM 🔒</b><p id="premiumText" style="margin-top:8px;font-size:13px">QS - Maswali 1000+</p><div style="background:white;color:#dc2626;font-weight:800;text-align:center;padding:11px;border-radius:12px;margin-top:10px">Fungua Vyote →</div></div>
+<div class="free-card" onclick="startFreeQuiz()"><b>FREE PLAN</b><p id="freeText" style="margin-top:8px;font-size:13px">QS - Maswali 5</p>
+<div style="background:#16a34a;color:white;font-weight:800;text-align:center;padding:11px;border-radius:12px;margin-top:10px">Anza BURE</div></div>
+<div class="premium-card" onclick="startQuiz()"><b>PREMIUM</b><p id="premiumText" style="margin-top:8px;font-size:13px">QS - Maswali 1000+</p>
+<div style="background:white;color:#dc2626;font-weight:800;text-align:center;padding:11px;border-radius:12px;margin-top:10px">Fungua Vyote</div></div>
 </div>
 
-<div class="card">
-<b>📒 Log Book Yangu - AQRB</b>
+<div class="card"><b>Log Book Yangu - AQRB</b>
 <p style="font-size:28px;font-weight:900;color:#111"><span id="logCount">0</span> / <span id="logTarget">1274</span> hrs</p>
 <div class="progress"><i id="logBar" style="width:0%"></i></div>
-<p id="logSectionText" class="small center" style="margin-top:6px"></p>
 <div id="logSections"></div>
-<div class="row"><button class="btn btn-gold" onclick="showLog()">+ Ongeza Entry</button><button class="btn btn-dark" onclick="downloadLogbookPDF()">📄 Download PDF</button></div>
-<p id="syncStatus" class="small center" style="margin-top:8px">☁️ Imeunganishwa na Supabase</p>
+<div class="row"><button class="btn btn-gold" onclick="showLog()">+ Ongeza Entry</button>
+<button class="btn btn-dark" onclick="window.print()">Download PDF</button></div></div>
+
+<div id="logForm" class="card hidden"><b>Ongeza Logbook Entry</b>
+<select id="logCat"></select><input id="logTitle" placeholder="Mradi">
+<input id="logHours" type="number" placeholder="Masaa">
+<button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="saveLog()">Hifadhi</button></div>
+<div class="card"><b>Log Zangu</b><div id="logItems"><p class="small">Ingia kwanza na Pi.</p></div></div>
 </div>
 
-<div id="logForm" class="card hidden"><b>Ongeza Logbook Entry</b><select id="logCat"></select><input id="logTitle" placeholder="Mradi"><input id="logLocation" placeholder="Location"><input id="logHours" type="number" placeholder="Masaa"><input id="logSpecial" placeholder="Points of Special Interest"><input id="logSupervisor" placeholder="Supervisor"><button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="saveLog()">Hifadhi</button></div>
-<div id="logList" class="card"><b>📋 Log Zangu</b><div id="logItems"><p class="small">Ingia kwanza.</p></div></div>
-</div>
+<div id="lawsPage" class="hidden"><div class="card"><b style="font-size:20px">Sheria 13 za AQRB</b>
+<div id="lawsContainer"></div>
+<button class="btn btn-white" style="width:100%;margin-top:14px" onclick="backHome()">Rudi</button></div></div>
 
-<div id="lawsPage" class="hidden"><div class="card"><b style="font-size:20px">📜 Sheria 13 za AQRB</b><div id="lawsContainer"></div><button class="btn btn-white" style="width:100%;margin-top:14px" onclick="backHome()">← Rudi</button></div></div>
+<div id="syllabusPage" class="hidden"><div class="card"><b style="font-size:20px">Syllabus - <span id="syllabusProf"></span></b>
+<p>Title inaonekana, maelezo yamefungwa mpaka ulipie na Pi.</p><div id="syllabusContainer"></div>
+<button class="btn btn-white" style="width:100%;margin-top:14px" onclick="backHome()">Rudi</button></div></div>
 
-<div id="syllabusPage" class="hidden"><div class="card"><b style="font-size:20px">📚 Syllabus - <span id="syllabusProf"></span></b><p>Title inaonekana, maelezo yamefungwa mpaka ulipie.</p><div id="syllabusContainer"></div><button class="btn btn-white" style="width:100%;margin-top:14px" onclick="backHome()">← Rudi</button></div></div>
+<div id="payPage" class="hidden"><div class="card"><b style="font-size:20px">Lipia na Pi Tu</b>
+<p>Chagua mpango. Malipo yote ni kwa Pi ndani ya Pi Browser.</p>
+<div id="payOptions"></div>
+<div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-top:12px;text-align:center">
+<b>Lipa na Pi</b>
+<p>Umechagua: <b id="piPlanText"></b> = <b id="piAmountText"></b></p>
+<button onclick="lipaNaPi()" style="background:#f59e0b;border:0;padding:13px;width:100%;border-radius:12px;font-weight:800;margin-top:8px">Lipa na Pi Sasa</button>
+<p id="piStatus" style="font-size:12px;margin-top:8px"></p>
+<p class="small">Malipo ya Pi hayarudishwi baada ya kuthibitishwa.</p></div>
+<button class="btn btn-white" style="width:100%;margin-top:12px" onclick="backHome()">Rudi</button></div></div>
 
-<div id="payPage" class="hidden"><div class="card"><b style="font-size:20px">🔓 Lipia Mara Moja</b><div id="payOptions"></div>
-<div id="mpesaBox" style="background:#fefce8;border-radius:14px;padding:14px;margin-top:12px"><p>M-Pesa Lipa Namba</p><p style="font-size:34px;font-weight:900">35120289</p><p>Norbert Mujuni Robert</p><p>Kiasi: <b id="payAmountText"></b> - <span id="payPackageText"></span></p><button class="btn btn-white" onclick="navigator.clipboard.writeText('35120289');alert('Imenakiliwa')">Nakili</button></div>
-<div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-top:12px;text-align:center"><b>🟡 Lipa na Pi</b><p>Umechagua: <b id="piPlanText"></b> = <b id="piAmountText"></b></p><button onclick="lipaNaPi()" style="background:#f59e0b;border:0;padding:13px;width:100%;border-radius:12px;font-weight:800;margin-top:8px">🟡 Lipa na Pi Sasa →</button><p id="piStatus" style="font-size:12px;margin-top:8px"></p></div>
-<div id="mpesaConfirmBox">
-<input id="payJina" placeholder="Jina lako"><input id="payMuamala" placeholder="Namba ya Muamala">
-<a id="smsLink" class="sms-btn" href="sms:0722655693">📩 Tuma Screenshot SMS</a>
-<button class="btn" style="background:#16a34a;color:white;width:100%;margin-top:10px" onclick="sendWhatsApp()">WhatsApp →</button>
-</div>
-<button class="btn btn-white" style="width:100%;margin-top:12px" onclick="backHome()">← Rudi</button></div></div>
+<div id="dailyQuiz" class="card hidden"><div class="q" id="dailyQText"></div><div id="dailyOpts"></div>
+<div id="dailyExplain" class="explain hidden"></div>
+<button id="dailyNextBtn" class="btn btn-dark hidden" style="width:100%;margin-top:14px" onclick="closeDailyAndSave()">Sawa</button></div>
 
-<div id="dailyQuiz" class="card hidden"><div class="q-top"><span id="dailyQCat"></span><span>🔥</span></div><div class="q" id="dailyQText"></div><div id="dailyOpts"></div><div id="dailyExplain" class="explain hidden"></div><button id="dailyNextBtn" class="btn btn-dark hidden" style="width:100%;margin-top:14px" onclick="closeDailyAndSave()">Sawa →</button><button class="btn btn-white" style="width:100%;margin-top:10px" onclick="backHome()">← Rudi</button></div>
+<div id="quiz" class="card hidden"><div class="q-top"><span id="qCat"></span><span id="qNum"></span></div>
+<div class="progress"><i id="qBar"></i></div><div class="q" id="qText"></div><div id="opts"></div>
+<div id="explain" class="explain hidden"></div>
+<button id="nextBtn" class="btn btn-dark hidden" style="width:100%;margin-top:14px" onclick="nextQ()">Linalofuata</button>
+<button class="btn btn-white" style="width:100%;margin-top:10px" onclick="backHome()">Rudi</button></div>
 
-<div id="quiz" class="card hidden"><div class="q-top"><span id="qCat"></span><span id="qNum"></span></div><div class="progress"><i id="qBar"></i></div><div class="q" id="qText"></div><div id="opts"></div><div id="explain" class="explain hidden"></div><button id="nextBtn" class="btn btn-dark hidden" style="width:100%;margin-top:14px" onclick="nextQ()">Linalofuata →</button><button class="btn btn-white" style="width:100%;margin-top:10px" onclick="backHome()">← Rudi</button></div>
-
-<div id="result" class="card hidden"><b class="center" style="display:block">Matokeo</b><div class="score" id="scoreText"></div><p class="center" id="scoreMsg"></p><div id="payBox" class="hidden"><p class="small" id="payBoxText"></p><p class="small center">Umechagua: <b id="chosenPlan">Wiki 1</b></p><button class="btn btn-gold" style="width:100%" onclick="goToPay()">Lipa Sasa →</button></div><button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="startFreeQuiz()">Jaribu Tena BURE</button><button class="btn btn-white" style="width:100%;margin-top:10px" onclick="backHome()">Rudi</button></div>
+<div id="result" class="card hidden"><b class="center" style="display:block">Matokeo</b>
+<div class="score" id="scoreText"></div>
+<div id="payBox" class="hidden"><button class="btn btn-gold" style="width:100%" onclick="goToPay()">Lipia na Pi Kufungua Premium</button></div>
+<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="startFreeQuiz()">Jaribu Tena BURE</button>
+<button class="btn btn-white" style="width:100%;margin-top:10px" onclick="backHome()">Rudi</button></div>
 
 <script>
-const IS_PI_BROWSER=/PiBrowser/i.test(navigator.userAgent);
-function applyPiExclusive(){if(!IS_PI_BROWSER)return;['emailLoginBox','mpesaBox','mpesaConfirmBox'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});}
 const SUPABASE_URL="https://deszjuhihaoiywgujogm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_FprsrZpPOx-DJXDuYD_KJg_2pRhAzVl";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 if(typeof Pi!=='undefined'){Pi.init({version:"2.0",sandbox:false});}
-let piUser=null;
-async function loginWithPi(){const el=document.getElementById('piUser');try{if(typeof Pi==='undefined'){alert("Fungua ndani ya Pi Browser ili uingie na Pi");return;}el.textContent="Inaunganisha na Pi...";const auth=await Pi.authenticate(['username','payments'],function(p){console.log(p)});piUser=auth.user;localStorage.setItem('pi_user',JSON.stringify(auth.user));el.textContent="✅ Karibu, "+auth.user.username;document.getElementById('authCard').classList.add('hidden');document.getElementById('userBar').classList.remove('hidden');document.getElementById('userEmail').textContent='🟡 Pi: '+auth.user.username;document.getElementById('subStatus').textContent='Umeingia na Pi. Sasa unaweza kulipa na Pi.';alert("Login imefanikiwa: "+auth.user.username);}catch(e){el.textContent="Kosa: "+e.message;alert("Pi Login imeshindikana: "+e.message+" - Hakikisha uko Pi Browser na Redirect URI ni https://mtaalam-pi.vercel.app/");}}
-const PAYMENT_CONFIG={packages:[{id:'daily',label:'Siku 1',price:1000,desc:'Saa 24'},{id:'weekly',label:'Wiki 1',price:5000,desc:'Siku 7'},{id:'monthly',label:'Mwezi 1',price:15000,desc:'Siku 30'},{id:'yearly',label:'Mwaka 1',price:120000,desc:'Siku 365'}],whatsapp:"255722655693"};
-let selected='Quantity Surveyor',logs=0,currentCat='free',qi=0,score=0,currentUser=null,selectedPlan='Wiki 1',selectedPrice=5000,selectedPackageId='weekly',userProfile=null,logbookCats=[],logEntries=[],logBySection={},logbookCatsFor='';
+
+const PI_PACKAGES=[
+{id:'daily',label:'Siku 1',desc:'Saa 24',pi:0.5},
+{id:'weekly',label:'Wiki 1',desc:'Siku 7',pi:2},
+{id:'monthly',label:'Mwezi 1',desc:'Siku 30',pi:5},
+{id:'yearly',label:'Mwaka 1',desc:'Siku 365',pi:30}];
+
+let piUser=null,selected='Quantity Surveyor',selectedPlan='Wiki 1',selectedPackageId='weekly';
+let currentCat='free',qi=0,score=0,logs=0,logbookCats=[],logbookCatsFor='';
+const questions={sheria:[],aqrb:[],free:[]};
 const profMap={'Architect':'architect','Quantity Surveyor':'qs','Architectural Technologist':'architectural_technologist','Interior Designer':'interior_design','Landscape Architect':'landscape_architect','Construction Manager':'construction_manager'};
 const syllabusMap={'Architect':'architecture','Architectural Technologist':'architecture','Quantity Surveyor':'qs','Interior Designer':'interior_design','Landscape Architect':'landscape_architect','Construction Manager':'construction_manager'};
 const profShort={'Architect':'AR','Quantity Surveyor':'QS','Architectural Technologist':'AT','Interior Designer':'ID','Landscape Architect':'LA','Construction Manager':'CM'};
-const LOGBOOK_CONFIG={architect:{target:1400,min:{1:140,2:110,3:150,4:168,5:425,6:125,7:195,8:76},names:{1:'Inception',2:'Preliminary',3:'Scheme',4:'Pre-Tender',5:'Production',6:'Tender',7:'Site',8:'Dispute'}},architectural_technologist:{target:1149,min:{1:140,2:112,3:154,4:168,5:197,6:112,7:210,8:56},names:{1:'Inception',2:'Preliminary',3:'Scheme',4:'Final',5:'Production',6:'Tender',7:'Site',8:'Dispute'}},interior_design:{target:1149,min:{1:140,2:112,3:154,4:168,5:197,6:112,7:210,8:56},names:{1:'Inception',2:'Preliminary',3:'Scheme',4:'Final',5:'Production',6:'Tender',7:'Site',8:'Dispute'}},landscape_architect:{target:1149,min:{1:140,2:112,3:154,4:168,5:197,6:112,7:210,8:56},names:{1:'Inception',2:'Preliminary',3:'Scheme',4:'Final',5:'Production',6:'Tender',7:'Site',8:'Dispute'}},construction_manager:{target:1540,min:{1:308,2:196,3:294,4:196,5:196,6:168,7:182},names:{1:'Materials',2:'Procurement',3:'Measurement',4:'Planning',5:'HR',6:'Appraisal',7:'Financing'}},qs:{target:1274,min:{1:392,2:196,3:266,4:224,5:252,6:180},names:{1:'Measurement',2:'Cost Planning',3:'Tendering',4:'Contract',5:'Construction Mgmt',6:'Specialist'}}};
-function getLogbookCfg(){return LOGBOOK_CONFIG[profMap[selected]||'qs']}
+const LOGBOOK_CONFIG={qs:{target:1274,min:{1:392,2:196,3:266,4:224,5:252,6:180},names:{1:'Measurement',2:'Cost Planning',3:'Tendering',4:'Contract',5:'Construction Mgmt',6:'Specialist'}}};
+function getLogbookCfg(){return LOGBOOK_CONFIG[profMap[selected]]||LOGBOOK_CONFIG.qs}
 function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function hasPremiumAccess(){return localStorage.getItem("mtaalam_pi_premium")==="true"||(userProfile&&userProfile.is_premium&&userProfile.premium_until&&new Date()<new Date(userProfile.premium_until))}
-async function loadProfile(){if(!currentUser)return;try{const{data}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single();if(data)userProfile=data;}catch(e){}}
-const LAWS_10=[{id:'Law 1',name:'AQRB Act 2010',desc:'Usajili'},{id:'Law 2',name:'By-Laws',desc:'Maadili'},{id:'Law 3',name:'Land Act',desc:'Ardhi'},{id:'Law 4',name:'Procurement',desc:'Zabuni'},{id:'Law 5',name:'CRB',desc:'Contractors'},{id:'Law 6',name:'ERB',desc:'Engineers'},{id:'Law 7',name:'Environment',desc:'EIA'},{id:'Law 8',name:'Urban Planning',desc:'Vibali'},{id:'Law 9',name:'Law of Contract',desc:'Mikataba'},{id:'Law 10',name:'Arbitration',desc:'Mgogoro'},{id:'Law 11',name:'Mikataba ya Ujenzi',desc:'JCT FIDIC'},{id:'Law 12',name:'OSHA',desc:'Usalama'},{id:'Law 13',name:'Ethics',desc:'Maadili'}];
+function hasPremiumAccess(){return localStorage.getItem("mtaalam_pi_premium")==="true"}
 function hideAll(){['landing','lawsPage','syllabusPage','payPage','quiz','result','dailyQuiz'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
-async function showLaws(){hideAll();document.getElementById('lawsPage').classList.remove('hidden');document.getElementById('lawsContainer').innerHTML=LAWS_10.map((l,i)=>`<div class="law-card" onclick="openLaw('${l.id}')"><b>${i+1}. ${l.name}</b><div class="small">${l.desc} • BURE</div></div>`).join('');window.scrollTo(0,0)}
-async function showSyllabus(){hideAll();document.getElementById('syllabusPage').classList.remove('hidden');document.getElementById('syllabusProf').textContent=selected.toUpperCase();const box=document.getElementById('syllabusContainer');box.innerHTML='Inapakia...';await loadProfile();const dbProf=syllabusMap[selected]||'qs';const{data,error}=await supabaseClient.from('syllabuses').select('*').eq('profession',dbProf).order('id');if(error||!data||!data.length){box.innerHTML='Syllabus ya '+selected+' ('+dbProf+') bado haijaingia Supabase.';return;}const groups={};data.forEach(r=>{if(!groups[r.section])groups[r.section]=[];groups[r.section].push(r)});const paid=hasPremiumAccess();box.innerHTML=Object.keys(groups).map(sec=>{const items=groups[sec].map(it=>{const desc=it.description||it.topics||'';const locked=(it.is_premium===true||it.is_premium==='true')&&!paid;const finalLocked=paid?false:(it.is_premium!==undefined&&it.is_premium!==null?locked:!['1.1','1.2'].includes(it.code));if(finalLocked)return `<div class="syllabus-item"><b>${it.code} ${it.title}</b><div class="syllabus-lockbox"><b>🔒 Maelezo yamefungwa</b><div class="small">Lipia ili kufungua</div><button class="lock-btn" onclick="goToPay()">Lipia Kufungua →</button></div></div>`;return `<div class="syllabus-item"><b>${it.code} ${it.title}</b><div class="small" style="margin-top:4px">${desc}</div></div>`;}).join('');return `<div class="syllabus-section"><b>${sec}</b>${items}</div>`;}).join('');window.scrollTo(0,0);}
-const questions={sheria:[],aqrb:[],free:[]};
-async function openLaw(id){hideAll();document.getElementById('quiz').classList.remove('hidden');currentCat='sheria';qi=0;score=0;document.getElementById('qCat').textContent=id;document.getElementById('qText').textContent='Inapakia...';const{data}=await supabaseClient.from('questions').select('*').eq('profession','common').eq('paper','laws').eq('topic',id);if(data&&data.length){questions.sheria=shuffleArray(data.map(r=>({q:r.question,opts:[r.option_a,r.option_b,r.option_c,r.option_d],a:['A','B','C','D'].indexOf(r.correct_answer),ex:r.explanation||''})));showQ()}else document.getElementById('qText').textContent='Maswali bado.'}
-async function checkUser(){const{data}=await supabaseClient.auth.getSession();currentUser=data.session?.user||null;const savedPi=localStorage.getItem('pi_user');if(currentUser&&!IS_PI_BROWSER){document.getElementById('authCard').classList.add('hidden');document.getElementById('userBar').classList.remove('hidden');document.getElementById('userEmail').textContent='👤 '+currentUser.email;await loadProfile();loadLogs()}else if(savedPi){try{piUser=JSON.parse(savedPi);document.getElementById('authCard').classList.add('hidden');document.getElementById('userBar').classList.remove('hidden');document.getElementById('userEmail').textContent='🟡 Pi: '+piUser.username;}catch(e){}}updateLogUI();applyPiExclusive();}
-async function doSignup(){if(IS_PI_BROWSER)return;let e=document.getElementById('authEmail').value.trim(),p=document.getElementById('authPass').value;const{error}=await supabaseClient.auth.signUp({email:e,password:p});document.getElementById('authMsg').textContent=error?error.message:'Umejisajili! Ingia.';checkUser()}
-async function doLogin(){if(IS_PI_BROWSER)return;let e=document.getElementById('authEmail').value.trim(),p=document.getElementById('authPass').value;const{error}=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(error)document.getElementById('authMsg').textContent=error.message;checkUser()}
-async function doLogout(){await supabaseClient.auth.signOut();localStorage.removeItem('pi_user');location.reload()}
-document.querySelectorAll('.prof').forEach(el=>{el.onclick=()=>{document.querySelectorAll('.prof').forEach(x=>x.classList.remove('active'));el.classList.add('active');selected=el.dataset.p;document.getElementById('chosen').textContent=selected;document.getElementById('premiumText').textContent=profShort[selected]+' - Maswali 1000+';document.getElementById('freeText').textContent=profShort[selected]+' - Maswali 5 Moto';updateStreakUI();updateDailyUI();renderLeaderboard();logbookCats=[];updateLogUI();if(currentUser)loadLogs()}});
-async function loadLogbookCats(){const db=profMap[selected];if(logbookCats.length&&logbookCatsFor===db)return;logbookCatsFor=db;const{data}=await supabaseClient.from('logbook_categories').select('*').eq('profession',db).order('id');logbookCats=data||[];const sel=document.getElementById('logCat');if(sel)sel.innerHTML=logbookCats.length?logbookCats.map(c=>`<option value="${c.id}">${c.id} - ${c.title}</option>`).join(''):'<option>Bado hazijaingia</option>'}
-function showLog(){if(!currentUser&&!piUser){alert(IS_PI_BROWSER?'Ingia kwanza na Pi':'Ingia kwanza na Pi au Email');return}loadLogbookCats();document.getElementById('logForm').classList.remove('hidden')}
-async function loadLogs(){if(!currentUser)return;await loadLogbookCats();const{data}=await supabaseClient.from('logbook').select('*').eq('user_id',currentUser.id).eq('profession',selected).order('created_at',{ascending:false});logEntries=data||[];logs=logEntries.reduce((s,r)=>s+(r.hours||0),0);logBySection={};updateLogUI();document.getElementById('logItems').innerHTML=logEntries.length?logEntries.slice(0,10).map(r=>`<p style="margin-top:8px"><b>${r.category} ${r.title}</b> ${r.hours}hrs</p>`).join(''):'<p class="small">Bado huna log</p>'}
-function updateLogUI(){const cfg=getLogbookCfg();document.getElementById('logTarget').textContent=cfg.target;document.getElementById('logCount').textContent=logs;document.getElementById('logBar').style.width=Math.min(100,logs/cfg.target*100)+'%';document.getElementById('logSections').innerHTML=Object.keys(cfg.min).map(s=>`<div class="log-sec"><b>${s}. ${cfg.names[s]}</b> ${logBySection[s]||0}/${cfg.min[s]}hrs</div>`).join('')}
-async function saveLog(){if(!currentUser){alert('Ingia na Pi kwanza, Log Book itahifadhiwa');return}let h=parseInt(document.getElementById('logHours').value||0);if(!h)return alert('Weka masaa');await supabaseClient.from('logbook').insert([{title:document.getElementById('logTitle').value,hours:h,category:document.getElementById('logCat').value,profession:selected,user_id:currentUser.id,email:currentUser.email}]);alert('Imehifadhiwa');loadLogs()}
-function downloadLogbookPDF(){window.print()}
-function goToPay(){hideAll();document.getElementById('payPage').classList.remove('hidden');renderPayOptions();updatePiText();applyPiExclusive();window.scrollTo(0,0)}
-function renderPayOptions(){document.getElementById('payOptions').innerHTML=PAYMENT_CONFIG.packages.map(p=>`<div class="pay-opt ${p.id===selectedPackageId?'active':''}" onclick="choosePlan('${p.label}',${p.price},'${p.id}',this)"><span><b>${p.label}</b><br><small>${p.desc}</small></span><b>${IS_PI_BROWSER?'Pi '+(PI_PRICES[p.id]||2):p.price.toLocaleString()+'/-'}</b></div>`).join('');updatePayText()}
-function updatePayText(){document.getElementById('payAmountText').textContent='Tsh '+selectedPrice.toLocaleString();document.getElementById('payPackageText').textContent=selectedPlan}
-function choosePlan(l,p,id,el){selectedPlan=l;selectedPrice=p;selectedPackageId=id;document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');updatePayText();updatePiText()}
-async function sendWhatsApp(){if(IS_PI_BROWSER)return;window.open('https://wa.me/'+PAYMENT_CONFIG.whatsapp+'?text='+encodeURIComponent('Nimelipia '+selectedPlan),'_blank')}
-async function startFreeQuiz(){hideAll();document.getElementById('quiz').classList.remove('hidden');currentCat='free';qi=0;score=0;document.getElementById('qCat').textContent='FREE - '+selected;document.getElementById('qText').textContent='Inapakia...';let all=[];for(let t of['Law 9','Law 10','Law 11']){const{data}=await supabaseClient.from('questions').select('*').eq('profession','common').eq('paper','laws').eq('topic',t).limit(10);if(data)all=all.concat(data)}questions.free=shuffleArray(all).slice(0,5).map(r=>({q:r.question,opts:[r.option_a,r.option_b,r.option_c,r.option_d],a:['A','B','C','D'].indexOf(r.correct_answer),ex:r.explanation||''}));showQ()}
-async function startQuiz(cat){await loadProfile();if(!hasPremiumAccess()){alert('🔒 Premium - Lipia mara moja');goToPay();return}hideAll();document.getElementById('quiz').classList.remove('hidden');currentCat='aqrb';qi=0;score=0;const db=profMap[selected];const{data}=await supabaseClient.from('questions').select('*').eq('profession',db).eq('paper','aqrb_past_paper').limit(1000);questions.aqrb=shuffleArray((data||[]).map(r=>({q:r.question,opts:[r.option_a,r.option_b,r.option_c,r.option_d],a:['A','B','C','D'].indexOf(r.correct_answer),ex:r.explanation||''})));showQ()}
-function showQ(){let list=questions[currentCat];if(!list.length){document.getElementById('qText').textContent='Hakuna maswali';return}let it=list[qi];document.getElementById('qNum').textContent='Swali '+(qi+1)+'/'+list.length;document.getElementById('qBar').style.width=((qi+1)/list.length*100)+'%';document.getElementById('qText').textContent=it.q;document.getElementById('explain').classList.add('hidden');document.getElementById('nextBtn').classList.add('hidden');let box=document.getElementById('opts');box.innerHTML='';it.opts.forEach((o,i)=>{let d=document.createElement('div');d.className='opt';d.textContent=o;d.onclick=()=>check(i,d,it);box.appendChild(d)})}
-function check(i,el,it){let opts=document.querySelectorAll('#opts .opt');opts.forEach(o=>o.style.pointerEvents='none');if(i===it.a){el.classList.add('correct');score++}else{el.classList.add('wrong');opts[it.a].classList.add('correct')}let ex=document.getElementById('explain');ex.innerHTML='<b>SABABU:</b> '+(it.ex||it.opts[it.a]);ex.classList.remove('hidden');document.getElementById('nextBtn').classList.remove('hidden')}
+function backHome(){hideAll();document.getElementById('landing').classList.remove('hidden');window.scrollTo(0,0)}
+
+async function loginWithPi(){
+const el=document.getElementById('piUser');
+try{
+if(typeof Pi==='undefined'){alert("Fungua ndani ya Pi Browser ili uingie na Pi");return;}
+el.textContent="Inaunganisha na Pi...";
+const auth=await Pi.authenticate(['username','payments'],function(p){console.log(p)});
+piUser=auth.user;localStorage.setItem('pi_user',JSON.stringify(auth.user));
+document.getElementById('authCard').classList.add('hidden');
+document.getElementById('userBar').classList.remove('hidden');
+document.getElementById('userEmail').textContent='Pi: '+auth.user.username;
+}catch(e){el.textContent="Kosa: "+e.message;}
+}
+function doLogout(){localStorage.removeItem('pi_user');location.reload()}
+function checkUser(){
+const saved=localStorage.getItem('pi_user');
+if(saved){try{piUser=JSON.parse(saved);
+document.getElementById('authCard').classList.add('hidden');
+document.getElementById('userBar').classList.remove('hidden');
+document.getElementById('userEmail').textContent='Pi: '+piUser.username;}catch(e){}}
+updateLogUI();
+}
+
+const LAWS=[['Law 1','AQRB Act 2010'],['Law 2','By-Laws'],['Law 3','Land Act'],['Law 4','Procurement'],['Law 5','CRB'],['Law 6','ERB'],['Law 7','Environment'],['Law 8','Urban Planning'],['Law 9','Law of Contract'],['Law 10','Arbitration'],['Law 11','Mikataba ya Ujenzi'],['Law 12','OSHA'],['Law 13','Ethics']];
+function showLaws(){hideAll();document.getElementById('lawsPage').classList.remove('hidden');
+document.getElementById('lawsContainer').innerHTML=LAWS.map((l,i)=>`<div class="law-card" onclick="openLaw('${l[0]}')"><b>${i+1}. ${l[1]}</b><div class="small">BURE</div></div>`).join('');}
+
+async function showSyllabus(){hideAll();document.getElementById('syllabusPage').classList.remove('hidden');
+document.getElementById('syllabusProf').textContent=selected.toUpperCase();
+const box=document.getElementById('syllabusContainer');box.innerHTML='Inapakia...';
+const dbProf=syllabusMap[selected]||'qs';
+const{data,error}=await supabaseClient.from('syllabuses').select('*').eq('profession',dbProf).order('id');
+if(error||!data||!data.length){box.innerHTML='Syllabus bado haijaingia.';return;}
+const paid=hasPremiumAccess();const groups={};
+data.forEach(r=>{if(!groups[r.section])groups[r.section]=[];groups[r.section].push(r)});
+box.innerHTML=Object.keys(groups).map(sec=>`<div class="syllabus-section"><b>${sec}</b>`+
+groups[sec].map(it=>{
+const locked=!paid && it.is_premium===true;
+return locked?`<div class="syllabus-item"><b>${it.code} ${it.title}</b><div class="syllabus-lockbox"><b>Maelezo yamefungwa</b><button class="lock-btn" onclick="goToPay()">Lipia na Pi Kufungua</button></div></div>`
+:`<div class="syllabus-item"><b>${it.code} ${it.title}</b><div class="small">${it.description||it.topics||''}</div></div>`;
+}).join('')+`</div>`).join('');}
+
+async function openLaw(id){hideAll();document.getElementById('quiz').classList.remove('hidden');
+currentCat='sheria';qi=0;score=0;document.getElementById('qCat').textContent=id;
+document.getElementById('qText').textContent='Inapakia...';
+const{data}=await supabaseClient.from('questions').select('*').eq('profession','common').eq('paper','laws').eq('topic',id);
+if(data&&data.length){questions.sheria=shuffleArray(data.map(mapQ));showQ();}
+else document.getElementById('qText').textContent='Maswali bado.';}
+function mapQ(r){return{q:r.question,opts:[r.option_a,r.option_b,r.option_c,r.option_d],a:['A','B','C','D'].indexOf(r.correct_answer),ex:r.explanation||''}}
+
+document.querySelectorAll('.prof').forEach(el=>{el.onclick=()=>{
+document.querySelectorAll('.prof').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+selected=el.dataset.p;document.getElementById('chosen').textContent=selected;
+document.getElementById('premiumText').textContent=profShort[selected]+' - Maswali 1000+';
+document.getElementById('freeText').textContent=profShort[selected]+' - Maswali 5';
+updateStreakUI();renderLeaderboard();updateLogUI();}});
+
+async function loadLogbookCats(){const db=profMap[selected];
+if(logbookCats.length&&logbookCatsFor===db)return;logbookCatsFor=db;
+const{data}=await supabaseClient.from('logbook_categories').select('*').eq('profession',db).order('id');
+logbookCats=data||[];
+document.getElementById('logCat').innerHTML=logbookCats.length?logbookCats.map(c=>`<option value="${c.id}">${c.id} - ${c.title}</option>`).join(''):'<option>Bado</option>';}
+function showLog(){if(!piUser){alert('Ingia kwanza na Pi');return}loadLogbookCats();document.getElementById('logForm').classList.remove('hidden')}
+function updateLogUI(){const cfg=getLogbookCfg();
+document.getElementById('logTarget').textContent=cfg.target;
+document.getElementById('logCount').textContent=logs;
+document.getElementById('logBar').style.width=Math.min(100,logs/cfg.target*100)+'%';
+document.getElementById('logSections').innerHTML=Object.keys(cfg.min).map(s=>`<div class="log-sec"><b>${s}. ${cfg.names[s]}</b> 0/${cfg.min[s]}hrs</div>`).join('');}
+function saveLog(){const h=parseInt(document.getElementById('logHours').value||0);
+if(!h)return alert('Weka masaa');logs+=h;updateLogUI();alert('Imehifadhiwa kwenye kifaa hiki');}
+
+function goToPay(){hideAll();document.getElementById('payPage').classList.remove('hidden');renderPayOptions();window.scrollTo(0,0)}
+function renderPayOptions(){
+document.getElementById('payOptions').innerHTML=PI_PACKAGES.map(p=>
+`<div class="pay-opt ${p.id===selectedPackageId?'active':''}" onclick="choosePlan('${p.id}')">
+<span><b>${p.label}</b><br><small>${p.desc}</small></span><b>Pi ${p.pi}</b></div>`).join('');
+updatePiText();}
+function choosePlan(id){selectedPackageId=id;
+selectedPlan=PI_PACKAGES.find(p=>p.id===id).label;renderPayOptions();}
+function getPiAmount(){return PI_PACKAGES.find(p=>p.id===selectedPackageId).pi}
+function updatePiText(){document.getElementById('piAmountText').textContent='Pi '+getPiAmount();
+document.getElementById('piPlanText').textContent=selectedPlan;}
+
+async function lipaNaPi(){
+const status=document.getElementById('piStatus');
+try{
+if(typeof Pi==='undefined'){alert("Fungua Pi Browser");return}
+Pi.init({version:"2.0",sandbox:false});
+const auth=await Pi.authenticate(['username','payments'],function(p){});
+piUser=auth.user;status.textContent="Karibu "+auth.user.username;
+await Pi.createPayment(
+{amount:getPiAmount(),memo:"MTAALAM PREMIUM - "+selectedPlan,metadata:{plan:selectedPackageId}},
+{onReadyForServerApproval:async function(id){
+await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:id})});},
+onReadyForServerCompletion:async function(id,txid){
+await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:id,txid})});
+localStorage.setItem("mtaalam_pi_premium","true");alert("Premium imefunguka!");backHome();},
+onCancel:function(){status.textContent="Umeghairi malipo";},
+onError:function(e){status.textContent=e.message;}});
+}catch(e){alert(e.message)}}
+
+async function startFreeQuiz(){hideAll();document.getElementById('quiz').classList.remove('hidden');
+currentCat='free';qi=0;score=0;document.getElementById('qCat').textContent='FREE - '+selected;
+document.getElementById('qText').textContent='Inapakia...';let all=[];
+for(let t of['Law 9','Law 10','Law 11']){
+const{data}=await supabaseClient.from('questions').select('*').eq('profession','common').eq('paper','laws').eq('topic',t).limit(10);
+if(data)all=all.concat(data);}
+questions.free=shuffleArray(all).slice(0,5).map(mapQ);showQ();}
+
+async function startQuiz(){
+if(!hasPremiumAccess()){alert('Premium - Lipia na Pi mara moja');goToPay();return}
+hideAll();document.getElementById('quiz').classList.remove('hidden');
+currentCat='aqrb';qi=0;score=0;
+const{data}=await supabaseClient.from('questions').select('*').eq('profession',profMap[selected]).eq('paper','aqrb_past_paper').limit(1000);
+questions.aqrb=shuffleArray((data||[]).map(mapQ));showQ();}
+
+function showQ(){let list=questions[currentCat];
+if(!list.length){document.getElementById('qText').textContent='Hakuna maswali';return}
+let it=list[qi];
+document.getElementById('qNum').textContent='Swali '+(qi+1)+'/'+list.length;
+document.getElementById('qBar').style.width=((qi+1)/list.length*100)+'%';
+document.getElementById('qText').textContent=it.q;
+document.getElementById('explain').classList.add('hidden');
+document.getElementById('nextBtn').classList.add('hidden');
+let box=document.getElementById('opts');box.innerHTML='';
+it.opts.forEach((o,i)=>{let d=document.createElement('div');d.className='opt';d.textContent=o;
+d.onclick=()=>check(i,d,it);box.appendChild(d)});}
+function check(i,el,it){let opts=document.querySelectorAll('#opts .opt');
+opts.forEach(o=>o.style.pointerEvents='none');
+if(i===it.a){el.classList.add('correct');score++}
+else{el.classList.add('wrong');opts[it.a].classList.add('correct')}
+let ex=document.getElementById('explain');
+ex.innerHTML='<b>SABABU:</b> '+(it.ex||it.opts[it.a]);
+ex.classList.remove('hidden');document.getElementById('nextBtn').classList.remove('hidden');}
 function nextQ(){qi++;qi>=questions[currentCat].length?showResult():showQ()}
-function showResult(){hideAll();document.getElementById('result').classList.remove('hidden');document.getElementById('scoreText').textContent=score+'/'+questions[currentCat].length;document.getElementById('payBox').classList.toggle('hidden',currentCat!=='free')}
-function backHome(){hideAll();document.getElementById('landing').classList.remove('hidden');applyPiExclusive();window.scrollTo(0,0)}
-function getStreak(c){return parseInt(localStorage.getItem('streak_'+profMap[c])||0)}
-function updateStreakUI(){document.getElementById('streakNum').textContent=getStreak(selected);document.getElementById('streakCourseLabel').textContent=selected.toUpperCase()+' • STREAK';document.getElementById('streakRankCourse').textContent=profShort[selected]}
-function updateDailyUI(){document.getElementById('dailyCourseLabel').textContent=selected.toUpperCase();document.getElementById('dailyCourseLabel2').textContent=profShort[selected]}
-function renderLeaderboard(){document.getElementById('leaderCourse').textContent=profShort[selected];document.getElementById('leaderList').innerHTML='<div class="leader-row"><span>🥇 Juma</span><span>🔥21</span></div><div class="leader-row me"><span>Wewe</span><span>🔥'+getStreak(selected)+'</span></div>'}
-let dailyCurrent=null;
-function openDailyQuestion(){dailyCurrent={q:'BoQ ni nini?',opts:['Bill of Quantities','Book of Quality','Bill of Quality','Basic'],a:0,ex:'Orodha ya vipimo na bei'};hideAll();document.getElementById('dailyQuiz').classList.remove('hidden');document.getElementById('dailyQText').textContent=dailyCurrent.q;let box=document.getElementById('dailyOpts');box.innerHTML='';dailyCurrent.opts.forEach((o,i)=>{let d=document.createElement('div');d.className='opt';d.textContent=o;d.onclick=()=>{d.classList.add(i===0?'correct':'wrong');document.getElementById('dailyExplain').innerHTML=dailyCurrent.ex;document.getElementById('dailyExplain').classList.remove('hidden');document.getElementById('dailyNextBtn').classList.remove('hidden')};box.appendChild(d)})}
-function closeDailyAndSave(){localStorage.setItem('streak_'+profMap[selected],getStreak(selected)+1);updateStreakUI();backHome()}
-const PI_PRICES={daily:0.5,weekly:2,monthly:5,yearly:30};
-function getPiAmount(){return PI_PRICES[selectedPackageId]||2}
-function updatePiText(){let a=document.getElementById('piAmountText'),p=document.getElementById('piPlanText');if(a)a.textContent='Pi '+getPiAmount();if(p)p.textContent=selectedPlan}
-async function lipaNaPi(){const status=document.getElementById('piStatus');try{if(typeof Pi==='undefined'){alert("Fungua Pi Browser");return}Pi.init({version:"2.0",sandbox:false});const auth=await Pi.authenticate(['username','payments'],function(p){});status.textContent="Karibu "+auth.user.username;await Pi.createPayment({amount:getPiAmount(),memo:"MTAALAM PREMIUM - "+selectedPlan,metadata:{plan:selectedPackageId}},{onReadyForServerApproval:async function(id){await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:id})})},onReadyForServerCompletion:async function(id,txid){await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:id,txid})});localStorage.setItem("mtaalam_pi_premium","true");alert("✅ Premium imefunguka!");backHome()},onCancel:function(){status.textContent="Ume-ghairi"},onError:function(e){status.textContent=e.message;alert(e.message)}});}catch(e){alert(e.message)}}
-checkUser();updateStreakUI();updateDailyUI();renderLeaderboard();applyPiExclusive();setInterval(applyPiExclusive,500);
+function showResult(){hideAll();document.getElementById('result').classList.remove('hidden');
+document.getElementById('scoreText').textContent=score+'/'+questions[currentCat].length;
+document.getElementById('payBox').classList.toggle('hidden',currentCat!=='free');}
+
+function getStreak(){return parseInt(localStorage.getItem('streak_'+profMap[selected])||0)}
+function updateStreakUI(){document.getElementById('streakNum').textContent=getStreak();
+document.getElementById('streakCourseLabel').textContent=selected.toUpperCase();
+document.getElementById('streakRankCourse').textContent=profShort[selected];}
+function renderLeaderboard(){document.getElementById('leaderCourse').textContent=profShort[selected];
+document.getElementById('leaderList').innerHTML='<div class="leader-row me"><span>Wewe</span><span>'+getStreak()+'</span></div>';}
+function openDailyQuestion(){hideAll();document.getElementById('dailyQuiz').classList.remove('hidden');
+document.getElementById('dailyQText').textContent='BoQ ni nini?';
+let opts=['Bill of Quantities','Book of Quality','Bill of Quality','Basic'];
+let box=document.getElementById('dailyOpts');box.innerHTML='';
+opts.forEach((o,i)=>{let d=document.createElement('div');d.className='opt';d.textContent=o;
+d.onclick=()=>{d.classList.add(i===0?'correct':'wrong');
+document.getElementById('dailyExplain').textContent='Orodha ya vipimo na bei';
+document.getElementById('dailyExplain').classList.remove('hidden');
+document.getElementById('dailyNextBtn').classList.remove('hidden')};box.appendChild(d)});}
+function closeDailyAndSave(){localStorage.setItem('streak_'+profMap[selected],getStreak()+1);
+updateStreakUI();renderLeaderboard();backHome();}
+
+checkUser();updateStreakUI();renderLeaderboard();
 </script>
 </body>
 </html>
